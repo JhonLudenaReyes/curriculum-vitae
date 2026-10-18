@@ -1,4 +1,3 @@
-import React from "react";
 import { Construction } from "@mui/icons-material";
 import "../rightSection/styles/RightSection.css";
 import { Col, Row } from "react-bootstrap";
@@ -12,7 +11,7 @@ const Skill = () => {
             <Construction className="account-circle" />
           </Col>
           <Col>
-            <p className="p2">Skill and epertize</p>
+            <p className="p2">Skill and Expertise</p>
           </Col>
         </Row>
       </div>

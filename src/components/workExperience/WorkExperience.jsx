@@ -1,4 +1,3 @@
-import React from "react";
 import { AssuredWorkload } from "@mui/icons-material";
 import "../rightSection/styles/RightSection.css";
 import { Col, Row } from "react-bootstrap";
@@ -17,6 +16,39 @@ const WorkExperience = () => {
         </Row>
       </div>
       <div className="clearfix"></div>
+
+      <div className="lr-box">
+        <div className="left">
+          <p className="p4">Jul 2026 - Oct 2026</p>
+          <p className="p5">Ecuador</p>
+        </div>
+        <div className="right">
+          <p className="p4">IROUTE SOLUTIONS</p>
+          <p className="p5">FULL STACK DEVELOPER & SQL SPECIALIST</p>
+          <p className="p5">
+            o Optimización de Base de Datos: Refactoricé procedimientos
+            almacenados críticos en Sybase ASE 16 reemplazando cursores por
+            consultas orientadas a conjuntos (Set-Based), mejorando
+            significativamente los tiempos de respuesta y reduciendo el consumo
+            de memoria/disco en procesos batch.
+            <br />
+            o Modernización de T-SQL: Estandaricé la sintaxis SQL de múltiples
+            motores de procesamiento a relacional explícito (INNER JOIN / LEFT
+            JOIN), incrementando la mantenibilidad del código y previniendo
+            productos cartesianos en consultas complejas.
+            <br />
+            o Integración Contable y Financiera: Diseñé y mantuve la lógica de
+            extracción diaria para saldos, sobregiros, cartera en suspenso e
+            instrumentos de pago de Cuentas Corrientes y Ahorros en sistemas del
+            sector financiero.
+            <br />o Manejo Eficiente de Grandes Volúmenes de Datos: Optimicé
+            estructuras temporales y planes de ejecución (Query Execution Plans)
+            mediante estrategias de indexación clustered y procesamiento por
+            lotes para el manejo masivo de transacciones.
+          </p>
+        </div>
+        <div className="clearfix"></div>
+      </div>
 
       <div className="lr-box">
         <div className="left">

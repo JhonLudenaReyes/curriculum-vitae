@@ -1,5 +1,4 @@
-import React from "react";
-import LogoCurriculum from "../../image/profile.jpg";
+import LogoCurriculum from "../../image/JhonLudena.jpeg";
 import "./styles/Title.css";
 
 const Title = () => {
