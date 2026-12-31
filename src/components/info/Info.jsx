@@ -1,3 +1,4 @@
+import React from "react";
 import {
   Home,
   Phone,
@@ -8,62 +9,65 @@ import {
 import "./styles/Info.css";
 
 const Info = () => {
+  const infoItems = [
+    {
+      icon: <Home fontSize="small" />,
+      label: "Address",
+      value: "B.CENTENARIO CALLE 2 E/AVS.8-9",
+    },
+    {
+      icon: <Phone fontSize="small" />,
+      label: "Phone",
+      value: "(042) - 930 355",
+      href: "tel:042930355",
+    },
+    {
+      icon: <PhoneAndroid fontSize="small" />,
+      label: "CellPhone",
+      value: "0962992443",
+      href: "tel:0962992443",
+    },
+    {
+      icon: <Email fontSize="small" />,
+      label: "Email",
+      value: "ludena.jhon.j.6392@outlook.com",
+      href: "mailto:ludena.jhon.j.6392@outlook.com",
+    },
+    {
+      icon: <LocationOn fontSize="small" />,
+      label: "Location",
+      value: "Salinas - Santa Elena - Ecuador",
+    },
+  ];
+
   return (
-    <>
-      <div className="info">
-        <p className="heading">Info</p>
-        <p className="p1">
-          <span className="span1">
-            <Home className="img" color="action" fontSize="large" />
-            <b>Address</b>
-            <span>
-              <br />
-              B.CENTENARIO CALLE 2 E/AVS.8-9
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <Phone className="img" color="action" fontSize="large" />
-            <b>Phone</b>
-            <span>
-              <br />
-              (042) - 930 355
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <PhoneAndroid className="img" color="action" fontSize="large" />
-            <b>CellPhone</b>
-            <span>
-              <br />
-              0962992443
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <Email className="img" color="action" fontSize="large" />
-            <b>Email</b>
-            <span>
-              <br />
-              ludena.jhon.j.6392@outlook.com
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <LocationOn className="img" color="action" fontSize="large" />{" "}
-            <b>Location</b>
-            <span>
-              <br />
-              Salinas - Santa Elena - Ecuador
-            </span>
-          </span>
-        </p>
+    <div className="mb-4">
+      <h6 className="text-uppercase fw-bold text-light border-bottom border-secondary pb-1 mb-3 letter-spacing-1">
+        Info
+      </h6>
+      <div className="d-flex flex-column gap-3">
+        {infoItems.map((item, index) => (
+          <div key={index} className="d-flex align-items-center gap-3">
+            <div className="sidebar-icon-box flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle bg-white text-dark shadow-sm">
+              {item.icon}
+            </div>
+            <div className="small text-break">
+              <span className="text-secondary d-block fw-semibold">{item.label}</span>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  className="text-light text-decoration-none info-link"
+                >
+                  {item.value}
+                </a>
+              ) : (
+                <span className="text-light">{item.value}</span>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 };
 

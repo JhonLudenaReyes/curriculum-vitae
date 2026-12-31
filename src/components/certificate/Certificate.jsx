@@ -1,78 +1,72 @@
 import React from "react";
 import { School } from "@mui/icons-material";
-import "../rightSection/styles/RightSection.css";
-import { Col, Row } from "react-bootstrap";
+import { Badge } from "react-bootstrap";
 import { Link } from "react-router-dom";
-
-import "./styles/Certificate.css";
+import "../rightSection/styles/RightSection.css";
 
 const Certificate = () => {
+  const certificates = [
+    {
+      title: "FT EC - PROGRAMACIÓN CON JAVASCRIPT",
+      date: "19/07/2021",
+      hours: "40 h",
+      provider: "FUNDACIÓN TELEFÓNICA MOVISTAR",
+      referent: "ENRIQUE JAVIER ALVARADO LLERENA",
+      link: "/curriculum-vitae/javascript-certificate",
+    },
+    {
+      title: "FT EC - DISEÑO WEB CON HTML5 + CSS",
+      date: "06/07/2021",
+      hours: "30 h",
+      provider: "FUNDACIÓN TELEFÓNICA MOVISTAR",
+      referent: "ENRIQUE JAVIER ALVARADO LLERENA",
+      link: "/curriculum-vitae/web-desing-certificate",
+    },
+  ];
+
   return (
-    <>
-      <div className="right-heading">
-        <Row style={{ padding: "0px 8px 0px 8px" }}>
-          <Col lg="2" style={{ width: "70px" }}>
-            <School className="account-circle" />
-          </Col>
-          <Col>
-            <p className="p2">Certificate</p>
-          </Col>
-        </Row>
-      </div>
-      <div className="clearfix"></div>
-      <div className="lr-box">
-        <div>
-          <p className="p4">FT EC - PROGRAMACIÓN CON JAVASCRIPT</p>
-          <p className="p5">
-            Finalizado: 19/07/2021 (Ha superado con éxito el curso de 40 h)
-          </p>
-          <p className="p5">
-            Respaldado: FUNDACIÓN TELEFÓNICA MOVISTAR – Programa de formación
-            digital
-          </p>
-          <p className="p5">
-            Referente: ENRIQUE JAVIER ALVARADO LLERENA (Director Ejecutivo
-            Fundación telefónica Ecuador){" "}
-            <Link
-              to="/curriculum-vitae/javascript-certificate"
-              className="certificte-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              "Ver certificado"
-            </Link>
-          </p>
+    <div className="mb-4">
+      <div className="d-flex align-items-center gap-3 mb-4 pb-2 border-bottom border-2 border-primary-subtle">
+        <div className="section-icon-badge bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center shadow-sm">
+          <School />
         </div>
-        <div className="clearfix"></div>
+        <h4 className="fw-bold text-dark text-uppercase mb-0 fs-5">
+          Certificates
+        </h4>
       </div>
 
-      <div className="lr-box">
-        <div>
-          <p className="p4">FT EC - DISEÑO WEB CON HTML5 + CSS</p>
-          <p className="p5">
-            Finalizado: 06/07/2021 (Ha superado con éxito el curso de 30 h)
-          </p>
-          <p className="p5">
-            Respaldado: FUNDACIÓN TELEFÓNICA MOVISTAR – Programa de formación
-            digital
-          </p>
-          <p className="p5">
-            Referente: ENRIQUE JAVIER ALVARADO LLERENA (Director Ejecutivo
-            Fundación telefónica Ecuador){" "}
+      <div className="d-flex flex-column gap-4">
+        {certificates.map((cert, index) => (
+          <div key={index} className="p-3 rounded-3 border-start border-4 border-primary bg-light shadow-sm">
+            <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h5 className="fw-bold text-dark fs-6 mb-0">{cert.title}</h5>
+              <Badge bg="primary" className="fw-medium">{cert.hours}</Badge>
+            </div>
+            
+            <div className="small text-secondary mb-3">
+              <div className="mb-1">
+                <strong>Proveedor:</strong> {cert.provider}
+              </div>
+              <div className="mb-1">
+                <strong>Referente:</strong> {cert.referent}
+              </div>
+              <div>
+                <strong>Finalizado:</strong> {cert.date}
+              </div>
+            </div>
+
             <Link
-              to="/curriculum-vitae/web-desing-certificate"
-              className="certificte-link"
+              to={cert.link}
+              className="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold shadow-sm"
               target="_blank"
               rel="noopener noreferrer"
             >
-              "Ver certificado"
+              Ver certificado
             </Link>
-          </p>
-        </div>
-        <div className="clearfix"></div>
+          </div>
+        ))}
       </div>
-      <br />
-    </>
+    </div>
   );
 };
 

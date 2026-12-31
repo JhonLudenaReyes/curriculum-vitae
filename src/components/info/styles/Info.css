@@ -1,8 +1,14 @@
-.infoLink {
-    color: var(--gray);
-    text-decoration: inherit;
+.sidebar-icon-box {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
 }
 
-.p1 .span1 b {
-    color: var(--white);
+.letter-spacing-1 {
+  letter-spacing: 1.5px;
+}
+
+.info-link:hover {
+  color: #38bdf8 !important;
+  text-decoration: underline !important;
 }

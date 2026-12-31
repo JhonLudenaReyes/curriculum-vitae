@@ -1,7 +1,9 @@
 import React from "react";
 import { Wysiwyg } from "@mui/icons-material";
+import { Col, Row, OverlayTrigger, Tooltip } from "react-bootstrap";
 import "../rightSection/styles/RightSection.css";
-import { Col, Row } from "react-bootstrap";
+
+// Imports de imágenes (se mantienen igual)
 import HTML5 from "../../image/HTML5.png";
 import CSS3 from "../../image/CSS3.png";
 import ANGULAR from "../../image/angular-icon-logo.png";
@@ -22,40 +24,53 @@ import REACTBOOSTRAP from "../../image/bootstrap-react-logo.jpg";
 import VSCODE from "../../image/visual-studio-code-logo.png";
 
 const Tool = () => {
+  const tools = [
+    { img: HTML5, name: "HTML5" },
+    { img: CSS3, name: "CSS3" },
+    { img: JAVASCRIPT, name: "JavaScript" },
+    { img: ANGULAR, name: "Angular" },
+    { img: REACT, name: "React" },
+    { img: REACTBOOSTRAP, name: "React-Bootstrap" },
+    { img: REDUX, name: "Redux" },
+    { img: CSHARP, name: "C#" },
+    { img: NETCORE, name: ".NET Core" },
+    { img: Java, name: "Java" },
+    { img: SPRING, name: "Spring" },
+    { img: SPRINGBOOT, name: "Spring Boot" },
+    { img: MYSQL, name: "MySQL" },
+    { img: SQLSERVER, name: "SQL Server" },
+    { img: GIT, name: "Git" },
+    { img: GITHUB, name: "GitHub" },
+    { img: NPM, name: "NPM" },
+    { img: VSCODE, name: "VS Code" },
+  ];
+
   return (
-    <>
-      <div className="right-heading">
-        <Row style={{ padding: "0px 8px 0px 8px" }}>
-          <Col lg="2" style={{ width: "70px" }}>
-            <Wysiwyg className="account-circle" />
-          </Col>
-          <Col>
-            <p className="p2">Tools</p>
-          </Col>
-        </Row>
+    <div className="mb-4">
+      <div className="d-flex align-items-center gap-3 mb-4 pb-2 border-bottom border-2 border-primary-subtle">
+        <div className="section-icon-badge bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center shadow-sm">
+          <Wysiwyg />
+        </div>
+        <h4 className="fw-bold text-dark text-uppercase mb-0 fs-5">
+          Tools & Tech Stack
+        </h4>
       </div>
-      <div className="clearfix"></div>
-      <img src={HTML5} alt="HTML5" className="h-img" />
-      <img src={CSS3} alt="CSS3" className="h-img" />
-      <img src={JAVASCRIPT} alt="JAVASCRIPT" className="h-img" />
-      <img src={ANGULAR} alt="ANGULAR" className="h-img" />
-      <img src={REACT} alt="REACT" className="h-img" />
-      <img src={REACTBOOSTRAP} alt="REACTBOOSTRAP" className="h-img" />
-      <img src={REDUX} alt="REDUX" className="h-img" />
-      <img src={CSHARP} alt="CSHARP" className="h-img" />
-      <img src={NETCORE} alt="NETCORE" className="h-img" />
-      <img src={Java} alt="Java" className="h-img" />
-      <img src={SPRING} alt="SPRING" className="h-img" />
-      <img src={SPRINGBOOT} alt="SPRINGBOOT" className="h-img" />
-      <img src={MYSQL} alt="MYSQL" className="h-img" />
-      <img src={SQLSERVER} alt="SQLSERVER" className="h-img" />
-      <img src={GIT} alt="GIT" className="h-img" />
-      <img src={GITHUB} alt="GITHUB" className="h-img" />
-      <img src={NPM} alt="NPM" className="h-img" />
-      <img src={VSCODE} alt="VSCODE" className="h-img" />
-      <br />
-      <br />
-    </>
+
+      <Row xs={3} sm={4} md={6} className="g-3">
+        {tools.map((tool, index) => (
+          <Col key={index}>
+            <OverlayTrigger
+              placement="top"
+              overlay={<Tooltip id={`tooltip-${index}`}>{tool.name}</Tooltip>}
+            >
+              <div className="tool-card shadow-sm border-0">
+                <img src={tool.img} alt={tool.name} />
+              </div>
+            </OverlayTrigger>
+          </Col>
+        ))}
+      </Row>
+    </div>
   );
 };
 

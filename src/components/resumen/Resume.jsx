@@ -6,21 +6,18 @@ import { Col, Container, Row } from "react-bootstrap";
 
 const Resume = () => {
   return (
-    <>
-      <Container>
-        <div className="resume-box">
-          <Row>
-            <Col lg="4" style={{ width: "270px" }}>
-              <LeftSection />
-            </Col>
-            <Col>
-              <RightSection />
-            </Col>
-          </Row>
-          <div className="clearfix"></div>
-        </div>
-      </Container>
-    </>
+    <Container className="my-4 my-md-5">
+      <div className="resume-box shadow-lg rounded-4 overflow-hidden border-0">
+        <Row className="g-0">
+          <Col xs={12} lg={4} className="sidebar-col">
+            <LeftSection />
+          </Col>
+          <Col xs={12} lg={8} className="content-col">
+            <RightSection />
+          </Col>
+        </Row>
+      </div>
+    </Container>
   );
 };
 

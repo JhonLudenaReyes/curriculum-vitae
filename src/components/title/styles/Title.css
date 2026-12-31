@@ -1,51 +1,14 @@
-.profile {
-    overflow: hidden;
-    position: relative;
+.profile-img-modern {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.blue-box {
-    width: 257px;
-    height: 407px;
-    background: var(--blue);
-    margin-left: -100px;
-    transform: rotateZ(48deg);
-    margin-top: -178px;
+.profile-img-modern:hover {
+  transform: scale(1.05);
 }
 
-.profile-img {
-    position: absolute;
-    z-index: 9;
-    width: 120px;
-    height: 120px;
-    transform: translate(-50%, -50%);
-    left: 50%;
-    top: 50%;
-    border-radius: 50%;
-    border: 3px solid var(--gray);
-}
-
-.name {
-    color: var(--gray);
-    text-align: center;
-    margin-top: -34px;
-    font-size: 30px;
-    letter-spacing: 2px;
-    font-weight: 400;
-    text-transform: uppercase;
-}
-
-.name span {
-    color: var(--blue);
-}
-
-.n-p {
-    width: 180px;
-    margin: 0 auto;
-    text-align: center;
-    padding: 7px;
-    border-bottom: 1px solid var(--gray);
-    border-top: 1px solid var(--gray);
-    color: var(--gray);
-    margin-top: 11px;
-    text-transform: uppercase;
+.sidebar-title-badge {
+  letter-spacing: 2px;
 }

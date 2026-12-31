@@ -6,78 +6,68 @@ import {
   Instagram,
   Twitter,
 } from "@mui/icons-material";
+import "../info/styles/Info.css";
 
 const Social = () => {
+  const socialLinks = [
+    {
+      icon: <GitHub fontSize="small" />,
+      platform: "GitHub",
+      display: "JhonLudenaReyes",
+      url: "https://github.com/JhonLudenaReyes",
+    },
+    {
+      icon: <LinkedIn fontSize="small" />,
+      platform: "LinkedIn",
+      display: "jhon-ludeña-reyes",
+      url: "https://www.linkedin.com/in/jhon-jefferson-ludeña-reyes-847307195",
+    },
+    {
+      icon: <Facebook fontSize="small" />,
+      platform: "Facebook",
+      display: "JhonLudena",
+      url: "https://facebook.com",
+    },
+    {
+      icon: <Instagram fontSize="small" />,
+      platform: "Instagram",
+      display: "JhonLudena",
+      url: "https://instagram.com",
+    },
+    {
+      icon: <Twitter fontSize="small" />,
+      platform: "Twitter",
+      display: "JhonLudena",
+      url: "https://twitter.com",
+    },
+  ];
+
   return (
-    <>
-      <div className="info">
-        <p className="heading">Social</p>
-        <p className="p1">
-          <span className="span1">
-            <GitHub className="img" color="action" fontSize="large" />
-            <b>GitHub</b>
-            <span>
-              <br />
+    <div className="mb-4">
+      <h6 className="text-uppercase fw-bold text-light border-bottom border-secondary pb-1 mb-3 letter-spacing-1">
+        Social
+      </h6>
+      <div className="d-flex flex-column gap-3">
+        {socialLinks.map((item, idx) => (
+          <div key={idx} className="d-flex align-items-center gap-3">
+            <div className="sidebar-icon-box flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle bg-white text-dark shadow-sm">
+              {item.icon}
+            </div>
+            <div className="small text-break">
+              <span className="text-secondary d-block fw-semibold">{item.platform}</span>
               <a
+                href={item.url}
+                target="_blank"
                 rel="noreferrer"
-                href="https://github.com/JhonLudenaReyes"
-                target={"_blank"}
-                className="infoLink"
+                className="text-light text-decoration-none info-link"
               >
-                JhonLudenaReyes
+                {item.display}
               </a>
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <LinkedIn className="img" color="action" fontSize="large" />
-            <b>LinkedIn</b>
-            <span>
-              <br />
-              <a
-                rel="noreferrer"
-                href="linkedin.com/in/jhon-jefferson-ludeña-reyes-847307195"
-                target={"_blank"}
-                className="infoLink"
-              >
-                jhon-jefferson-ludeña-reyes-847307195
-              </a>
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <Facebook className="img" color="action" fontSize="large" />
-            <b>Facebook</b>
-            <span>
-              <br />
-              JhonLudena
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <Instagram className="img" color="action" fontSize="large" />
-            <b>Instagram</b>
-            <span>
-              <br />
-              JhonLudena
-            </span>
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <Twitter className="img" color="action" fontSize="large" />
-            <b>Twitter</b>
-            <span>
-              <br />
-              JhonLudena
-            </span>
-          </span>
-        </p>
+            </div>
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 };
 

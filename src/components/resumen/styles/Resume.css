@@ -1,12 +1,26 @@
-.clearfix {
-    clear: both;
-}
-
 .resume-box {
-    width: 900px;
-    height: 2750px;
-    margin: 100px auto;
-    background: var(--white);
-    box-shadow: 5px 21px 20px 20px #3d3f4238;
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: var(--white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.sidebar-col {
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+}
+
+.content-col {
+  background-color: var(--white);
+  display: flex;
+}
+
+@media print {
+  .resume-box {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}

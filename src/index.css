@@ -1,19 +1,52 @@
-:root{
-    --bgcolor: #beb8ac;
-    --blue: #6dc1e0;
-    --black: #0d1d34;
-    --white: #f4f7ff;
-    --gray: #d8dce4;
-    --lightgray: #8e9095;
+:root {
+  --primary-color: #0d6efd;
+  --primary-dark: #0a58ca;
+  --sidebar-bg: #0f172a;
+  --sidebar-card: #1e293b;
+  --sidebar-text: #f8fafc;
+  --sidebar-muted: #94a3b8;
+  --body-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+
+  /* Variables compatibles con componentes existentes */
+  --bgcolor: #f1f5f9;
+  --blue: #0ea5e9;
+  --black: #0f172a;
+  --white: #ffffff;
+  --gray: #e2e8f0;
+  --lightgray: #64748b;
 }
 
-*{
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
-    font-family: monospace;
+* {
+  box-sizing: border-box;
 }
 
-body{
-    background: var(--white);
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--body-bg);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Optimización para impresión */
+@media print {
+  body {
+    background-color: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .resume-card {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
 }

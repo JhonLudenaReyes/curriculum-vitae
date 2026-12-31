@@ -9,55 +9,43 @@ import {
   Pool,
   LiveTv,
 } from "@mui/icons-material";
+import "../info/styles/Info.css";
 
 const Hobby = () => {
+  const hobbies = [
+    { icon: <LibraryMusic fontSize="small" />, label: "Música" },
+    { icon: <Piano fontSize="small" />, label: "Piano" },
+    { icon: <SportsBasketball fontSize="small" />, label: "Básquet" },
+    { icon: <SportsEsports fontSize="small" />, label: "Gaming" },
+    { icon: <Movie fontSize="small" />, label: "Cine" },
+    { icon: <SportsSoccer fontSize="small" />, label: "Fútbol" },
+    { icon: <Pool fontSize="small" />, label: "Natación" },
+    { icon: <LiveTv fontSize="small" />, label: "Series" },
+  ];
+
   return (
-    <>
-      <div className="info">
-        <p className="heading">Hobby</p>
-        <p className="p1">
-          <span className="span1">
-            <LibraryMusic className="img" color="action" fontSize="large" />
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <Piano className="img" color="action" fontSize="large" />
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <SportsBasketball className="img" color="action" fontSize="large" />
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <SportsEsports className="img" color="action" fontSize="large" />
-          </span>
-        </p>
-        <br />
-        <p className="p1">
-          <span className="span1">
-            <Movie className="img" color="action" fontSize="large" />
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <SportsSoccer className="img" color="action" fontSize="large" />
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <Pool className="img" color="action" fontSize="large" />
-          </span>
-        </p>
-        <p className="p1">
-          <span className="span1">
-            <LiveTv className="img" color="action" fontSize="large" />
-          </span>
-        </p>
+    <div className="mb-2">
+      <h6 className="text-uppercase fw-bold text-light border-bottom border-secondary pb-1 mb-3 letter-spacing-1">
+        Hobby
+      </h6>
+      <div className="d-flex flex-wrap gap-2 justify-content-start">
+        {hobbies.map((item, idx) => (
+          <div
+            key={idx}
+            className="d-flex align-items-center gap-2 rounded-pill px-3 py-1 shadow-sm"
+            style={{
+              backgroundColor: "rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgba(255, 255, 255, 0.15)",
+              color: "#e2e8f0",
+              fontSize: "0.8rem",
+            }}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 };
 

@@ -1,24 +1,24 @@
+import React from "react";
 import LogoCurriculum from "../../image/JhonLudena.jpeg";
 import "./styles/Title.css";
 
 const Title = () => {
   return (
-    <>
-      <div className="profile">
+    <div className="text-center mb-4 pt-2">
+      <div className="d-inline-block mb-3">
         <img
           src={LogoCurriculum}
-          className="profile-img"
-          alt="Logo Curriculum"
+          className="rounded-circle shadow border border-3 border-secondary profile-img-modern"
+          alt="Jhon Ludeña"
         />
-        <div className="blue-box"></div>
       </div>
-      <h2 className="name">
-        Jhon
-        <br />
-        <span>Ludeña</span>
+      <h2 className="text-white fw-bold mb-1 text-uppercase fs-3">
+        Jhon <span className="text-info">Ludeña</span>
       </h2>
-      <p className="n-p">Software Engineer</p>
-    </>
+      <div className="d-inline-block px-3 py-1 mt-1 border-top border-bottom border-secondary text-info text-uppercase small fw-semibold sidebar-title-badge">
+        Software Engineer
+      </div>
+    </div>
   );
 };
 
